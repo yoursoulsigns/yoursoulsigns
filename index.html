@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Soul Signs - Daily Horoscope</title>
+    <style>
+        :root {
+            --bg-color: #0b071e; 
+            --card-bg: #161035;  
+            --accent-gold: #f3ce7a; 
+            --text-light: #f4f3f7;
+            --text-dim: #a5a1b8;
+            --insta-color: #e1306c;
+            --yt-color: #ff0000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(243, 206, 122, 0.3);
+        }
+
+        header p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        .date-badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            border: 1px solid rgba(243, 206, 122, 0.2);
+            margin-bottom: 25px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .zodiac-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 18px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .zodiac-card:active {
+            transform: scale(0.95);
+            border-color: var(--accent-gold);
+        }
+
+        .zodiac-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .zodiac-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 0.5px;
+        }
+
+        .zodiac-date {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+            opacity: 0.8;
+        }
+
+        /* Modal Style */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(11, 7, 30, 0.9);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            cursor: pointer;
+        }
+
+        #modal-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        #modal-title {
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #modal-prediction {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            margin-bottom: 15px;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .social-btn:active {
+            opacity: 0.8;
+        }
+
+        .btn-insta {
+            background: linear-gradient(45deg, #f09433, #e1306c, #bc1888);
+        }
+
+        .btn-youtube {
+            background-color: var(--yt-color);
+        }
+
+        @media (min-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 800px;
+            }
+            header h1 { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Your Soul Signs</h1>
+        <p>Daily Cosmic Guidance For You</p>
+    </header>
+
+    <div class="date-badge" id="current-date">Loading Date...</div>
+
+    <div class="grid-container">
+        <div class="zodiac-card" onclick="generateHoroscope('ARIES', '♈')">
+            <span class="zodiac-icon">♈</span>
+            <div class="zodiac-name">ARIES</div>
+            <div class="zodiac-date">Born: Mar 21 - Apr 19</div>
+        </div>
+        <div class="zodiac-card" onclick="generateHoroscope('TAURUS', '♉')">
+            <span class="zodiac-icon">♉</span>
+            <div class="zodiac-name">TAURUS</div>
+            <div class="zodiac-date">Born: Apr 20 - May 20</div>
+        </div>
+        <div class="zodiac-card" onclick="generateHoroscope('GEMINI', '♊')">
+            <span class="zodiac-icon">♊</span>
+            <div class="zodiac-name">GEMINI</div>
+            <div class="zodiac-date">Born: May 21 - Jun 20</div>
+        </div>
+        <div class="zodiac-card" onclick="generateHoroscope('CANCER', '♋')">
+            <span class="zodiac-icon">♋</span>
+            <div class="zodiac-name">CANCER</div>
+            <div class="zodiac-date">Born: Jun 21 - Jul 22</div>
+        </div>
+        <div class="zodiac-card" onclick="generateHoroscope('LEO', '♌')">
+            <span class="zodiac-icon">♌</span>
+            <div class="zodiac-name">LEO</div>
+            <div class="zodiac-date">Born: Jul 23 - Aug 22</div>
+        </div>
+        <div class="zodiac-card" onclick="generateHoroscope('VIRGO', '♍')">
+            <span class="zodiac-icon">♍</span>
+            <div class="zodiac-name">VIRGO</div>
+            <div class="zodiac-date">Born: Aug 23 - Sep 22</div>
+        </div>
+        <div class="zodiac-card" onclick="generateHoroscope('LIBRA', '♎')">
+            <span class="zodiac-icon">♎</span>
+            <div class="zodiac-name">LIBRA</div>
+            <div class="zodiac-date">Born: Sep 23 - Oct 22</div>
+        </div>
+        <div class="zodiac-card" onclick="generateHoroscope('SCORPIO', '♏')">
+            <span class="zodiac-icon">♏</span>
+            <div class="zodiac-name">SCORPIO</div>
+            <div class="zodiac-date">Born: Oct 23 - Nov 21</div>
+        </div>
+        <div class="zodiac-card" onclick="generateHoroscope('SAGITTARIUS', '♐')">
+            <span class="zodiac-icon">♐</span>
+            <div class="zodiac-name">SAGITTARIUS</div>
+            <div class="zodiac-date">Born: Nov 22 - Dec 21</div>
+        </div>
+        <div class="zodiac-card" onclick="generateHoroscope('CAPRICORN', '♑')">
+            <span class="zodiac-icon">♑</span>
+            <div class="zodiac-name">CAPRICORN</div>
+            <div class="zodiac-date">Born: Dec 22 - Jan 19</div>
+        </div>
+        <div class="zodiac-card" onclick="generateHoroscope('AQUARIUS', '♒')">
+            <span class="zodiac-icon">♒</span>
+            <div class="zodiac-name">AQUARIUS</div>
+            <div class="zodiac-date">Born: Jan 20 - Feb 18</div>
+        </div>
+        <div class="zodiac-card" onclick="generateHoroscope('PISCES', '♓')">
+            <span class="zodiac-icon">♓</span>
+            <div class="zodiac-name">PISCES</div>
+            <div class="zodiac-date">Born: Feb 19 - Mar 20</div>
+        </div>
+    </div>
+
+    <div class="modal" id="horoscope-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-icon"></div>
+            <h2 id="modal-title">Zodiac Sign</h2>
+            <p id="modal-prediction">Loading guidance...</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Connect with our Soul Community</p>
+        <div class="social-buttons">
+            <a href="https://www.instagram.com/your.soul.signs?igsh=aWxmcXpqOWx3azAz" target="_blank" class="social-btn btn-insta">Instagram</a>
+            <a href="https://youtube.com/@yoursoulsigns?si=4m1ho7l24rOF-g8c" target="_blank" class="social-btn btn-youtube">YouTube</a>
+        </div>
+    </footer>
+
+    <script>
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const today = new Date();
+        document.getElementById('current-date').innerText = today.toLocaleDateString('en-US', options);
+
+        const cosmicEnergy = [
+            "The stars indicate a powerful wave of clarity washing over your thoughts today. A long-pending doubt is about to clear out.",
+            "Cosmic forces suggest protecting your energy from crowded places today. Your aura is highly sensitive right now.",
+            "A beautiful manifestation alignment is forming in your chart. It is an excellent day to set clear, realistic intentions.",
+            "The universe is urging you to stop overthinking past events. Something far better is quietly aligning in your favor.",
+            "An unexpected spark of motivation will help you complete an important task today. Trust your sharp focus.",
+            "Your planetary positions recommend practicing patience in tight conversations. Silently observe before reacting."
+        ];
+
+        const loveAndRelations = [
+            "In relationships, a deep heartfelt conversation might bring you closer to someone who truly respects your soul.",
+            "A minor boundary is needed today to secure your peace of mind. True friends will understand your quiet time.",
+            "Love energy is soft and healing today. If you are healing from something heavy, the cosmos are sending comforting vibes.",
+            "Expect a pleasant surprise or a kind gesture from an unexpected person. Someone appreciates your genuine presence.",
+            "The alignment advises letting go of any grudges. Forgiving someone silently will unlock a huge energetic block for you.",
+            "Speak your truth but with immense kindness. Your words carry a unique weight and healing power today."
+        ];
+
+        const careerAndGrowth = [
+            "Financial stability or a creative idea is blooming. Trust your unique skills; do not minimize your talents.",
+            "A shift in your daily routine will bring unexpected productivity. Keep an open mind toward modern strategies.",
+            "Focus completely on your self-growth today. The hard work you are doing behind the scenes will pay off beautifully.",
+            "An old project or an idea will catch momentum again. Trust the natural timing of your professional life cycle.",
+            "Avoid making impulsive spending choices today. The cosmic energy prefers long-term planning over short fixes.",
+            "You are moving closer to a personal goal. Celebrate the small victories, as they are building your true empire."
+        ];
+
+        document.querySelectorAll('.zodiac-name').forEach(el => {
+            el.innerText = el.innerText.toUpperCase();
+        });
+
+        function generateHoroscope(sign, icon) {
+            const dateFactor = today.getDate() + today.getMonth();
+            const signFactor = sign.length + sign.charCodeAt(0);
+
+            const indexEnergy = (dateFactor + signFactor) % cosmicEnergy.length;
+            const indexLove = (dateFactor * signFactor + 2) % loveAndRelations.length;
+            const indexGrowth = (dateFactor + signFactor * 3) % careerAndGrowth.length;
+
+            const finalHoroscope = `${cosmicEnergy[indexEnergy]} ${loveAndRelations[indexLove]} ${careerAndGrowth[indexGrowth]}`;
+
+            document.getElementById('modal-icon').innerText = icon;
+            document.getElementById('modal-title').innerText = `${sign} - Today's Soul Guidance`;
+            document.getElementById('modal-prediction').innerText = finalHoroscope;
+
+            document.getElementById('horoscope-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('horoscope-modal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('horoscope-modal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
